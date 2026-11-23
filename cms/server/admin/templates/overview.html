@@ -205,6 +205,7 @@ function update_logs(response)
 function update_statuses()
 {
 
+    {# Disabled: submissions_status is slow on large databases
     {% if contest is not none %}
     if (!update_statuses.submissions_request
             || update_statuses.submissions_request.state() != "pending") {
@@ -215,6 +216,7 @@ function update_statuses()
                            update_submissions_status);
     }
     {% endif %}
+    #}
     if (!update_statuses.queue_request
             || update_statuses.queue_request.state() != "pending") {
         update_statuses.queue_request =
@@ -248,19 +250,9 @@ update_statuses();
 <span id="update_time"></span>
 
 {% if contest is not none %}
-<h2 id="title_submissions_status" class="toggling_on">Submissions status</h2>
+<h2 id="title_submissions_status" class="toggling_on">Submissions status (disabled)</h2>
 <div id="submissions_status">
-  <table id="submissions_status_table" class="sub_table">
-    <thead>
-      <tr>
-        <th>Status</th>
-        <th>Number</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td style="text-align: center;" colspan="2"><img src="{{ static_url("static", "loading.gif") }}" alt="loading..." /></td></tr>
-    </tbody>
-  </table>
+  <p>Disabled to avoid slow database queries.</p>
   <div class="hr"></div>
 </div>
 {% endif %}

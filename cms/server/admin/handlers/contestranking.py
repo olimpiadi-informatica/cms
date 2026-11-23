@@ -30,6 +30,7 @@ import csv
 import io
 
 from sqlalchemy.orm import joinedload
+import tornado.web
 
 from cms.db import Contest
 from cms.grading.scoring import task_score
@@ -42,6 +43,8 @@ class RankingHandler(BaseHandler):
     """
     @require_permission(BaseHandler.AUTHENTICATED)
     def get(self, contest_id, format="online"):
+        raise tornado.web.HTTPError(503, "Ranking is disabled")
+
         # This validates the contest id.
         self.safe_get_item(Contest, contest_id)
 
